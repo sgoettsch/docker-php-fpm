@@ -59,8 +59,10 @@ jobs:
           context: .
           file: ${{ matrix.image.file }}
           platforms: linux/${{ matrix.arch }}
-          push: true
-          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_REPO }}:latest-${{ matrix.image.name }}
+          # Push by digest only, without a tag. If the arch jobs tag the image
+          # themselves, latest-* is single-arch until the merge job is done, and
+          # Renovate can pin that digest downstream.
+          outputs: type=image,name=${{ env.REGISTRY }}/${{ env.IMAGE_REPO }},push-by-digest=true,name-canonical=true,push=true
           provenance: false
           sbom: false
           cache-from: type=gha,scope=${{ github.workflow }}-${{ matrix.image.name }}-${{ matrix.arch }}
@@ -69,7 +71,7 @@ jobs:
       - name: Export digest artifact
         run: |
           mkdir -p /tmp/digests
-          echo "${{ env.REGISTRY }}/${{ env.IMAGE_REPO }}:latest-${{ matrix.image.name }}-${{ matrix.arch }}@${{ steps.build.outputs.digest }}" \
+          echo "${{ env.REGISTRY }}/${{ env.IMAGE_REPO }}@${{ steps.build.outputs.digest }}" \
             > "/tmp/digests/${{ matrix.image.name }}-${{ matrix.arch }}.txt"
         shell: bash
 
