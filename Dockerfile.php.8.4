@@ -1,6 +1,6 @@
 FROM ghcr.io/php/pie:bin@sha256:884a8acc7c2ead5091d93aa584d2af7f339ece214071c0abc80e0dae29093747 AS pie-installer
 
-FROM php:8.4.29-fpm@sha256:521d6cc399d3101d39f5043e3dd81a635ffd96b179e464a98bbc6b9fd55acc28
+FROM php:8.4.29-fpm@sha256:5361cdab417e1b2b01e23634a5e093b12ad3a8c1fbcac4ee9e0e954fad2ba5d7
 
 RUN apt update
 RUN apt install -y zlib1g-dev g++ libicu-dev libzip-dev zip libpq-dev libxml2-dev libcurl4-openssl-dev libonig-dev
