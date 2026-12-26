@@ -22,7 +22,7 @@ RUN --mount=type=bind,from=pie-installer,source=/pie,target=/usr/local/bin/pie \
 
 # Install Redis
 # renovate: datasource=github-tags depName=phpredis/phpredis versioning=semver
-ENV PHP_REDIS_VERSION="6.3.0"
+ENV PHP_REDIS_VERSION="6.4.0"
 
 RUN --mount=type=bind,from=pie-installer,source=/pie,target=/usr/local/bin/pie \
     pie install phpredis/phpredis:${PHP_REDIS_VERSION}
